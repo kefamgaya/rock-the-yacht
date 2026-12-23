@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rock The Yacht · Reel timing demo</title>
+<style>
+  :root { color-scheme: light; --ink: #092f37; --muted: #415f61; --teal: #006f68; --line: #c6d9d3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #f6f7f0; font: 16px/1.5 system-ui, sans-serif; }
+  main { width: min(1060px, 90%); margin: 0 auto; padding: clamp(24px, 5vw, 56px) 0; }
+  header, .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  header { flex-wrap: wrap; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  h1, h2, p, figure, ol { margin: 0; }
+  h1, h2 { letter-spacing: -.04em; line-height: 1.12; }
+  h1 { font-size: clamp(32px, 5vw, 56px); }
+  h2 { font-size: clamp(24px, 3vw, 32px); margin: 6px 0 16px; }
+  small { font-weight: 700; color: var(--teal); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5%; margin: 32px 0; }
+  p, figcaption { color: var(--muted); font-size: 15px; text-wrap: pretty; }
+  strong { color: var(--ink); }
+  input[type=range] { display: block; width: 100%; margin: 6px 0 0; height: 32px; cursor: pointer; accent-color: var(--teal); }
+  input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+  .water { background: #082f39; color: white; border-radius: 12px; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; }
+  .scrub { padding: 5px 20px 16px; font-size: 13px; }
+  .scrub input[type=range] { accent-color: #74e1ce; }
+  figcaption { margin-top: 14px; }
+  .timing { font-variant-numeric: tabular-nums; }
+  .controls { background: #dfede6; padding: 16px 20px; border-radius: 12px; }
+  .controls .row { font-size: 20px; font-weight: 750; letter-spacing: -.02em; }
+  #length { color: var(--teal); }
+  #grid { font-size: 13px; margin-top: 3px; }
+  ol { list-style: none; padding: 0; margin: 12px 0; }
+  li { display: flex; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .time { min-width: 61px; font-size: 14px; font-weight: 700; color: var(--teal); }
+  aside { border-top: 1px solid var(--ink); padding-top: 22px; }
+  .takes { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; margin-top: 10px; }
+  footer { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 650; }
+  @media (max-width: 760px) {
+    main { max-width: 510px; }
+    .columns, .takes { grid-template-columns: 1fr; gap: 14px; }
+    .columns { margin: 22px 0; gap: 30px; }
+    .controls { padding: 12px 16px; }
+    li { padding: 8px 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Rock The Yacht</h1>
+    <small>Reel demo · 30 seconds max</small>
+  </header>
+  <div class="columns">
+    <section>
+      <small>01 / Ocean title</small>
+      <h2>Move the yacht over the name</h2>
+      <figure>
+        <div class="water">
+          <svg viewBox="0 0 540 340" role="img" aria-label="Overhead diagram of a yacht passing in front of ROCK THE YACHT on the water">
+            <defs>
+              <linearGradient id="sea" x2=".8" y2="1">
+                <stop stop-color="#078589"/><stop offset="1" stop-color="#073945"/>
+              </linearGradient>
+              <linearGradient id="wake" x2="0" y2="1">
+                <stop stop-color="#d3fffd" stop-opacity=".7"/><stop offset="1" stop-color="#b0efef" stop-opacity="0"/>
+              </linearGradient>
+              <pattern id="ripples" width="126" height="62" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+                <path d="M6 18q12 4 23 0t16 0m18 6q14 4 30 0m-6 22q8 3 16 0t14 1M16 46q4 2 11 0m67-40h19" fill="none" stroke="#b4e8ea" opacity=".16" stroke-linecap="round" stroke-width="1.5"/>
+              </pattern>
+            </defs>
+            <rect width="540" height="340" fill="url(#sea)"/>
+            <rect width="540" height="340" fill="url(#ripples)"/>
+            <text x="270" y="188" text-anchor="middle" textLength="432" lengthAdjust="spacingAndGlyphs" fill="white" font-size="50" font-weight="800">ROCK THE YACHT</text>
+            <!-- Draw the opaque hull last so it covers the letters. -->
+            <g id="boat" transform="translate(270 170) rotate(15)">
+              <path fill="url(#wake)" opacity=".55" d="M-28 8Q-29 65 -100 205L-52 186 -20 117 0 159 22 112 69 200 94 202Q33 74 28 8Z"/>
+              <path d="M-14 -57Q-26 -27 -38 25T-99 158M14 -57Q26 -27 38 25T99 158" fill="none" stroke="url(#wake)" stroke-width="3"/>
+              <path fill="#022733" opacity=".5" transform="translate(5 6)" d="M0-82Q-38-56-29 62Q0 71 29 62Q38-56 0-82Z"/>
+              <path fill="#f8f6e9" d="M0-82Q-38-56-29 62Q0 71 29 62Q38-56 0-82Z"/>
+              <path stroke="#cabda5" stroke-width="1.4" fill="none" d="M0-76Q-33-49-25 58Q0 64 25 58Q33-49 0-76Z"/>
+              <path fill="#daab73" d="M-23 25H23L22 54Q0 59-22 54Z"/>
+              <path stroke="#f6d4a6" fill="none" d="M-22 34H22M-22 40H22M-22 46H22M-22 52H22"/>
+              <path fill="#083842" d="M-22 -17Q0-32 22-17L23 26Q0 38-23 26Z"/>
+              <path fill="white" d="M-17 -7Q0-14 17-7L18 25H-18Z"/>
+              <rect x="-11" y="-47" width="22" height="18" fill="#dfceb4" rx="4"/>
+              <path stroke="#b1c4c1" stroke-width="3" d="M-13 17H13"/>
+              <circle r="5" cy="7" fill="#cddbd7"/>
+            </g>
+          </svg>
+          <div class="scrub">
+            <input type="range" id="cross" min="0" max="100" value="50" aria-label="Yacht position across the title">
+            <div class="row"><span>Approach</span><span>Crossing</span><span>Clear</span></div>
+          </div>
+        </div>
+        <figcaption>Drag to check the overlap. In a drone shot, track the title to the water’s perspective. Mask the hull, rails and passengers above the letters. Allow a beat to read the name before the bow arrives.</figcaption>
+      </figure>
+    </section>
+    <section class="timing">
+      <small>02 / Beat map</small>
+      <h2>Time a turn at sea</h2>
+      <div class="controls">
+        <div class="row"><output id="tempo" for="bpm"></output><output id="length" for="bpm"></output></div>
+        <input type="range" id="bpm" min="64" max="176" value="120" aria-label="Music tempo in beats per minute">
+        <p id="grid"></p>
+      </div>
+      <ol id="plan">
+        <li><span class="time"></span>A hand spins the wheel. Where are we going?</li>
+        <li><span class="time"></span>Cut to the bow starting to turn.</li>
+        <li><span class="time"></span>Match the curve of the wake to the wheel.</li>
+        <li><span class="time"></span>Reveal the hidden cove on a strong beat.</li>
+        <li><span class="time"></span>Hold the overhead pass as the hull crosses the title.</li>
+        <li><span class="time"></span>Match a round porthole to the opening wheel.</li>
+      </ol>
+      <p>Slide to try a steady four beats per bar. The bar count adjusts to keep the reel within 30 seconds. Listen for the actual musical change before locking the reveal.</p>
+    </section>
+  </div>
+  <aside>
+    <small>03 / Choosing a shot · Fictional takes</small>
+    <div class="takes">
+      <p><strong>Take A.</strong> A polished wide shot starts with the cove already in view. Save it for the reveal.</p>
+      <p><strong>Open with take B.</strong> The wheel turns immediately and the shore stays hidden. The viewer can follow the turn and discover where it leads.</p>
+    </div>
+  </aside>
+  <footer>Use only music supplied by the owner and only EditX sound effects. Keep the entire reel at or below 30 seconds.</footer>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const bpm = byId('bpm');
+  const cross = byId('cross');
+  const starts = [0, 1, 3, 5, 7, 10]; // Positions in a 12-bar example.
+  const seconds = value => value.toFixed(2) + ' s';
+
+  function updateTiming() {
+    const tempo = Number(bpm.value);
+    const beat = 60 / tempo;
+    const bar = 4 * beat;
+    // Choose a whole number of two-bar phrases near 24 seconds.
+    const bars = 2 * Math.min(Math.round(24 / (2 * bar)), Math.floor(30 / (2 * bar)));
+    byId('tempo').textContent = tempo + ' BPM';
+    byId('length').textContent = seconds(bars * bar);
+    byId('grid').textContent = bars + ' bars · ' + seconds(beat) + ' per beat · ' + seconds(bar) + ' per bar';
+    document.querySelectorAll('#plan .time').forEach((label, index) => {
+      label.textContent = seconds(Math.round(starts[index] * bars / 12) * bar);
+    });
+  }
+
+  function updatePosition() {
+    const fraction = Number(cross.value) / 100;
+    const x = 220 + 100 * fraction;
+    const y = 360 - 380 * fraction;
+    byId('boat').setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(15)');
+  }
+
+  bpm.addEventListener('input', updateTiming);
+  cross.addEventListener('input', updatePosition);
+  updateTiming();
+  updatePosition();
+</script>
+</body>
+</html>

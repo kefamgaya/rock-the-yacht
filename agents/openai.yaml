@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rock The Yacht"
+  short_description: "Select the strongest takes and edit a 30-second yacht reel"
+  default_prompt: "Use $rock-the-yacht to review my footage, choose and explain the best shots, and edit a vertical reel up to 30 seconds long using the owner’s music and EditX effects."
